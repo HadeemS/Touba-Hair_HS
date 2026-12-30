@@ -1,0 +1,192 @@
+[
+ {
+  "id": "1",
+  "name": "Goddess Braids",
+  "category": "Specialty",
+  "description": "Elegant goddess braids with decorative elements. A stunning style that combines beauty and sophistication.",
+  "startingPrice": 80,
+  "priceNote": "and up",
+  "durationMinHours": 1,
+  "durationMaxHours": 2
+ },
+ {
+  "id": "2",
+  "name": "Fulani",
+  "category": "Traditional",
+  "description": "Traditional Fulani braiding style with unique patterns and accessories. A beautiful cultural expression.",
+  "startingPrice": 200,
+  "priceNote": "starting",
+  "durationMinHours": 2,
+  "durationMaxHours": 3
+ },
+ {
+  "id": "3",
+  "name": "Micro Braids",
+  "category": "Protective Styles",
+  "description": "Fine micro braids for a delicate, natural look. Perfect for those who want subtle elegance.",
+  "startingPrice": 300,
+  "priceNote": "starting",
+  "durationMinHours": 3,
+  "durationMaxHours": 5
+ },
+ {
+  "id": "4",
+  "name": "Knotless",
+  "category": "Protective Styles",
+  "description": "Gentle knotless braids for maximum hair protection. Reduces tension and promotes healthy hair growth.",
+  "startingPrice": 200,
+  "priceNote": "and up",
+  "durationMinHours": 3,
+  "durationMaxHours": 5
+ },
+ {
+  "id": "5",
+  "name": "Feed in",
+  "category": "Protective Styles",
+  "description": "Seamless feed-in braids that look natural and blend beautifully with your hair.",
+  "startingPrice": 120,
+  "priceNote": "",
+  "durationMinHours": 1,
+  "durationMaxHours": 3
+ },
+ {
+  "id": "6",
+  "name": "Senegalese twist",
+  "category": "Traditional",
+  "description": "Classic Senegalese twists for a sleek, polished look. Perfect for professional settings.",
+  "startingPrice": 250,
+  "priceNote": "+",
+  "durationMinHours": 4,
+  "durationMaxHours": 6
+ },
+ {
+  "id": "7",
+  "name": "Lemonade Braids",
+  "category": "Specialty",
+  "description": "Side-swept braids inspired by Beyoncé's iconic look. A trendy style featuring braids swept to one side.",
+  "startingPrice": 150,
+  "priceNote": "+",
+  "durationMinHours": 2,
+  "durationMaxHours": 3
+ },
+ {
+  "id": "8",
+  "name": "Passion twist",
+  "category": "Protective Styles",
+  "description": "Soft, bouncy twists with a natural, wavy texture. A modern protective style with added volume.",
+  "startingPrice": 200,
+  "priceNote": "+",
+  "durationMinHours": 3,
+  "durationMaxHours": 5
+ },
+ {
+  "id": "9",
+  "name": "Ghana Braids",
+  "category": "Traditional",
+  "description": "Traditional Ghana braids featuring intricate patterns and designs. A beautiful cultural style.",
+  "startingPrice": 120,
+  "priceNote": "+",
+  "durationMinHours": 1,
+  "durationMaxHours": 2
+ },
+ {
+  "id": "10",
+  "name": "Crochets",
+  "category": "Protective Styles",
+  "description": "Quick installation crochet braids using a crochet hook. A versatile protective style with minimal tension.",
+  "startingPrice": 130,
+  "priceNote": "+",
+  "durationMinHours": 1,
+  "durationMaxHours": 2
+ },
+ {
+  "id": "11",
+  "name": "Retwist",
+  "category": "Maintenance",
+  "description": "Professional retwist service to maintain your locs, twists, or braids. Keep your style fresh and neat.",
+  "startingPrice": 80,
+  "priceNote": "",
+  "durationMinHours": 1,
+  "durationMaxHours": 2
+ },
+ {
+  "id": "12",
+  "name": "Wig install",
+  "category": "Installation",
+  "description": "Professional wig installation and application services. From glueless wigs to custom installations.",
+  "startingPrice": 150,
+  "priceNote": "",
+  "durationMinHours": 1,
+  "durationMaxHours": 2
+ },
+ {
+  "id": "13",
+  "name": "Eyebrow arch",
+  "category": "Grooming",
+  "description": "Professional eyebrow shaping and grooming services. Achieve perfectly arched brows that frame your face beautifully.",
+  "startingPrice": 10,
+  "priceNote": "",
+  "durationMinHours": 0.25,
+  "durationMaxHours": 0.5
+ },
+ {
+  "id": "14",
+  "name": "Hair wash",
+  "category": "Hair Care",
+  "description": "Professional hair washing and detangling service. Gentle cleansing and thorough detangling with deep conditioning.",
+  "startingPrice": 20,
+  "priceNote": "",
+  "durationMinHours": 0.5,
+  "durationMaxHours": 1
+ },
+ {
+  "id": "15",
+  "name": "Take out braids",
+  "category": "Maintenance",
+  "description": "Professional braid removal service. Box braids $80, Micros $100. Careful removal to protect your natural hair.",
+  "startingPrice": 80,
+  "priceNote": "box braids; Micros $100",
+  "durationMinHours": null,
+  "durationMaxHours": null
+ },
+ {
+  "id": "16",
+  "name": "Takeout scalp treatment",
+  "category": "Hair Care",
+  "description": "Therapeutic scalp treatment to promote healthy hair growth and relieve dryness. Includes exfoliation and massage.",
+  "startingPrice": null,
+  "priceNote": "TBD",
+  "durationMinHours": null,
+  "durationMaxHours": null
+ },
+ {
+  "id": "17",
+  "name": "Starter locs",
+  "category": "Protective Styles",
+  "description": "Professional starter loc installation service. Begin your loc journey with expert care and precision.",
+  "startingPrice": 120,
+  "priceNote": "",
+  "durationMinHours": null,
+  "durationMaxHours": null
+ },
+ {
+  "id": "18",
+  "name": "Take out color",
+  "category": "Hair Care",
+  "description": "Professional color removal service. Safely remove hair color with minimal damage to your natural hair.",
+  "startingPrice": null,
+  "priceNote": "TBD",
+  "durationMinHours": null,
+  "durationMaxHours": null
+ },
+ {
+  "id": "19",
+  "name": "Free Consultation",
+  "category": "Consultation",
+  "description": "Complimentary consultation to discuss your hair goals and find the perfect style for you.",
+  "startingPrice": 0,
+  "priceNote": "",
+  "durationMinHours": 0.25,
+  "durationMaxHours": 0.5
+ }
+]

@@ -1,96 +1,61 @@
-import React from 'react'
 import { Link } from 'react-router-dom'
-import './Home.css'
+import { Curtain, Look } from '../parts/Braid'
+import { useTitle } from '../parts/ui'
+import { useSession } from '../lib/session'
+import { LOCATIONS, showPrice, showTime } from '../lib/hours'
 
-const Home = () => {
+const STARS = ['Knotless', 'Fulani', 'Lemonade Braids', 'Passion twist']
+
+export default function Home() {
+  useTitle('')
+  const { catalog, user } = useSession()
+  const stars = STARS.map((n) => catalog?.services.find((s) => s.name === n)).filter(Boolean)
   return (
-    <div className="home">
-      {/* Hero Section */}
+    <>
       <section className="hero">
-        <div className="hero-background">
-          <div className="hero-pattern"></div>
-        </div>
-        <div className="container">
-          <div className="hero-content">
-            <h1 className="hero-title">
-              <span className="gradient-text">Touba African Hairbraiding</span>
-            </h1>
-            <p className="hero-subtitle">
-              Experience the art of professional hair braiding. 
-              Book your appointment with our talented stylists and transform your look.
-            </p>
-            <div className="hero-buttons">
-              <Link to="/book-appointment" className="btn btn-primary">
-                Book Now
-              </Link>
-              <Link to="/services" className="btn btn-secondary">
-                Our Services
-              </Link>
-              <Link to="/gallery" className="btn btn-outline">
-                View Gallery
-              </Link>
-            </div>
-          </div>
+        <Curtain />
+        <div className="wrap">
+          <h1>Sit down <i>pretty.</i> Stand up <i>unforgettable.</i></h1>
+          <p>African hair braiding at two salons in Columbia, South Carolina.</p>
+          <p className="row"><Link to="/book" className="btn dark">Book your chair</Link><Link to="/services" className="btn line">See styles and prices</Link></p>
         </div>
       </section>
 
-      {/* Features Section */}
-      <section className="section features-section">
-        <div className="container">
-          <h2 className="section-title">Why Choose Touba Hair?</h2>
-          <p className="section-subtitle">
-            We bring together expertise, creativity, and care to give you the perfect braiding experience.
-          </p>
-          <div className="features-grid">
-            <div className="feature-card">
-              <div className="feature-icon">🎨</div>
-              <h3 className="feature-title">Expert Stylists</h3>
-              <p className="feature-description">
-                Our team consists of highly skilled and experienced braiding professionals.
-              </p>
-            </div>
-            <div className="feature-card">
-              <div className="feature-icon">⏰</div>
-              <h3 className="feature-title">Flexible Scheduling</h3>
-              <p className="feature-description">
-                Book appointments that fit your schedule with our easy online booking system.
-              </p>
-            </div>
-            <div className="feature-card">
-              <div className="feature-icon">💎</div>
-              <h3 className="feature-title">Premium Quality</h3>
-              <p className="feature-description">
-                We use only the finest products and techniques for long-lasting, beautiful results.
-              </p>
-            </div>
-            <div className="feature-card">
-              <div className="feature-icon">✨</div>
-              <h3 className="feature-title">Personalized Service</h3>
-              <p className="feature-description">
-                Each appointment is tailored to your unique style and preferences.
-              </p>
-            </div>
-          </div>
+      <section className="wrap band">
+        <div className="head"><h2>Asked for by name</h2><Link to="/services">All {catalog ? catalog.services.length : ''} services</Link></div>
+        <ul className="looks">
+          {(stars.length ? stars : STARS.map((name) => ({ name }))).map((s) => (
+            <li key={s.name}>
+              <Link to={s.id ? `/book?service=${s.id}` : '/book'}>
+                <Look name={s.name} />
+                <b>{s.name}</b>
+                <span>{s.id ? `${showPrice(s)}, ${showTime(s)}` : ' '}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="gold">
+        <div className="wrap">
+          <h2>Every dollar earns a point</h2>
+          <p>Make an account and your points add up after each appointment. 100 points takes $10 off your next style.</p>
+          <Link to={user ? '/account' : '/register'} className="btn dark">{user ? 'See my points' : 'Create my account'}</Link>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="cta-section">
-        <div className="container">
-          <div className="cta-content">
-            <h2 className="cta-title">Ready to Transform Your Look?</h2>
-            <p className="cta-subtitle">
-              Book your appointment today and let our expert stylists create the perfect braids for you.
-            </p>
-            <Link to="/book-appointment" className="btn btn-primary btn-large">
-              Schedule Your Appointment
-            </Link>
-          </div>
+      <section className="wrap band">
+        <h2>Two salons, one standard</h2>
+        <div className="places">
+          {Object.entries(LOCATIONS).map(([key, l]) => (
+            <article key={key}>
+              <h3>{l.name}</h3>
+              <p>{l.address}, {l.city}<br /><a href={`tel:${l.phone.replace(/\D/g, '')}`}>{l.phone}</a></p>
+              <Link to={`/book?location=${encodeURIComponent(key)}`} className="btn line pink">Book at {key}</Link>
+            </article>
+          ))}
         </div>
       </section>
-    </div>
+    </>
   )
 }
-
-export default Home
-
