@@ -90,7 +90,7 @@ export const Policies = () => (
     <h2>Points</h2>
     <ul><li>One point for every dollar on completed services.</li><li>Points don’t expire and can’t be combined with other promotions.</li><li>Bronze is 0 to 199 points earned, Silver 200 to 499, Gold 500 to 999, Platinum 1,000 and up.</li></ul>
     <h2>Your information</h2>
-    <p>We use your details to manage appointments, send confirmations, run the points program and improve our services. We don’t sell them. You can update them in <Link to="/account">your account</Link>, or ask us to delete them.</p>
+    <p>We use your details to manage appointments, send confirmations, run the points program and improve our services. We don’t sell them. You can update or delete them in <Link to="/account">your account</Link>.</p>
     <p>Questions? Call <a href={tel(LOCATIONS['Two Notch'].phone)}>{LOCATIONS['Two Notch'].phone}</a>.</p>
   </Page>
 )

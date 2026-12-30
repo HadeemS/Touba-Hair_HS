@@ -2,7 +2,7 @@ import SERVICES from '../lib/services.json' with { type: 'json' }
 import ROSTER from '../lib/stylists.json' with { type: 'json' }
 import { change, create, list, photos, read, readAll, remove, write } from '../lib/store.js'
 import {
-  addUser, clearTries, countTry, currentUser, endSession, hash, id, matches, same, sha, signedOut, startSession, tooMany, userByEmail,
+  addUser, clearTries, countTry, currentUser, emailKey, endSession, hash, id, matches, same, sha, signedOut, startSession, tooMany, userByEmail,
 } from '../lib/auth.js'
 import { LOCATIONS, addDays, chairHours, salonNow, startHours, weekday } from '../../src/lib/hours.js'
 
@@ -154,6 +154,24 @@ const routes = {
     const password = await hash(cleanPassword(body.password))
     const next = await change(`user/${u.id}`, (x) => ({ ...x, password, epoch: (x.epoch || 0) + 1 }))
     return { user: publicUser(next), cookie: await startSession(next) }
+  },
+  'POST forget': async ({ body, me }) => {
+    const u = me()
+    need(u.role === 'client', 'Ask the owner to change staff accounts.', 403)
+    need(!(await tooMany(`pw ${u.id}`)), 'Too many tries. Wait 15 minutes.', 429)
+    if (!(await matches(body.password ?? '', u.password))) {
+      await countTry(`pw ${u.id}`)
+      throw new Stop(400, 'That password is not right.')
+    }
+    const mine = await list(`mine/${u.id}/`)
+    const all = await readAll(mine.map((k) => `booking/${k.split('/')[2].replace('_', '/')}`))
+    need(!all.some((b) => b.status === 'confirmed' && b.date >= salonNow().date), 'Cancel your coming bookings first.')
+    // The salon keeps what was done and when, without who it was.
+    await Promise.all(all.map((b) => (b.status === 'cancelled' ? remove(bookingKey(b)) : change(bookingKey(b), (x) => ({ ...x, client: null, name: 'Deleted client', email: '', phone: '', notes: '' })))))
+    await Promise.all(mine.map(remove))
+    await remove(emailKey(u.email))
+    await remove(`user/${u.id}`)
+    return { user: null, cookie: signedOut }
   },
   // A one-time link that the salon hands to a client or a stylist.
   'POST reset': async ({ body }) => {

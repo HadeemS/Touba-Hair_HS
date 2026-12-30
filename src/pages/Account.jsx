@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { Field, Form, Page } from '../parts/ui'
-import { api } from '../lib/api'
+import { api, emailSalon } from '../lib/api'
 import { useSession } from '../lib/session'
 import { LOCATIONS, salonNow, showDate, showHour } from '../lib/hours'
 
@@ -83,6 +83,7 @@ export function Account() {
   const cancel = async (b) => {
     try {
       await api('cancel', b)
+      emailSalon('booking', `Cancelled: ${b.serviceName}, ${showDate(b.date)}`, b, [`${b.name} cancelled online.`, `${b.serviceName} with ${b.stylistName}`, `${showDate(b.date)} at ${showHour(b.hour)}, ${b.location}`, `Phone: ${b.phone}`])
       setAsking(null)
       load()
     } catch (e) { setError(e.message) }
@@ -126,6 +127,13 @@ export function Account() {
               <Form button="Change password" onSubmit={async (f) => { setUser((await api('password', f)).user); setNote('Password changed. Other devices are signed out.') }}>
                 <Field label="Current password" name="current" type="password" autoComplete="current-password" required />
                 <Field label="New password" name="password" type="password" autoComplete="new-password" minLength={8} required hint="At least 8 characters." />
+              </Form>
+            </details>
+            <details>
+              <summary>Delete my account</summary>
+              <Form button="Delete my account" onSubmit={async (f) => { await api('forget', f); setUser(null); go('/') }}>
+                <p className="hint">This removes your details and your points for good.</p>
+                <Field label="Your password" name="password" type="password" autoComplete="current-password" required />
               </Form>
             </details>
             <p role="status">{note}</p>

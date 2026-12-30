@@ -114,3 +114,16 @@ test('requests from other sites and password guessing are stopped', async () => 
   for (let i = 0; i < 10; i++) await b('login', { email: 'sneaky@example.com', password: `nope-${i}` })
   assert.equal((await b('login', { email: 'sneaky@example.com', password: awa.password })).status, 429)
 })
+test('a client can delete their account', async () => {
+  const b = browser('10.3.0.1')
+  const gone = { ...awa, email: 'gone@example.com' }
+  await b('register', gone)
+  const { booking } = await b('book', { ...slot, location: 'Two Notch', stylist: '', hour: 9 })
+  assert.equal((await b('forget', { password: 'wrong-one' })).status, 400)
+  assert.equal((await b('forget', { password: gone.password })).status, 400)
+  await b('cancel', booking)
+  assert.equal((await b('forget', { password: gone.password })).status, 200)
+  assert.equal((await b('me')).user, null)
+  assert.equal((await b('login', gone)).status, 401)
+  assert.equal((await b('register', gone)).status, 200)
+})
